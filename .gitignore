@@ -1,0 +1,6 @@
+# Completely ignore the data folder and all its contents
+data/
+
+# Ignore the contents of documents/, but keep the folder itself
+documents/*
+!documents/.gitkeep
