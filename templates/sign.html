@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Signer un Document - CROSS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        {% if not show_results %}
+        <!-- Formulaire de signature -->
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">📝 Signer un Document PDF</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-info">
+                    <strong>Information :</strong> En tant que <strong>{{ user.role }}</strong>, 
+                    votre signature cryptographique sera associée à ce document.
+                </div>
+                
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="document" class="form-label">Sélectionner un document PDF</label>
+                        <input class="form-control" type="file" id="document" name="document" accept=".pdf" required>
+                        <div class="form-text">
+                            Formats acceptés : PDF (taille max : 10MB)
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Confirmer votre mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                        <div class="form-text">
+                            Requis pour déverrouiller votre clé privée de signature
+                        </div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-success btn-lg">
+                            🖊️ Signer le Document
+                        </button>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                            📊 Retour au tableau de bord
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">ℹ️ Processus de Signature CROSS</h5>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li><strong>Calcul du syndrome :</strong> Hash cryptographique du document</li>
+                    <li><strong>Génération de β :</strong> Paramètre aléatoire pour l'engagement</li>
+                    <li><strong>Engagement CROSS :</strong> Création du commitment avec votre clé privée</li>
+                    <li><strong>Défi cryptographique :</strong> Génération du challenge</li>
+                    <li><strong>Preuve CROSS :</strong> Production de la signature finale</li>
+                    <li><strong>Vérification du syndrome :</strong> Validation de la cohérence</li>
+                </ol>
+            </div>
+        </div>
+
+        {% else %}
+        <!-- Résultats de signature -->
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">🎉 Signature Réussie!</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <h5>✅ Document signé avec succès</h5>
+                    <p class="mb-1"><strong>Document :</strong> {{ document_name }}</p>
+                    <p class="mb-1"><strong>ID Signature :</strong> {{ signature_id }}</p>
+                    <p class="mb-0"><strong>Signataire :</strong> {{ user.role }} {{ user.username }}</p>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">📋 Journal du Processus CROSS</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="logs-container" style="max-height: 400px; overflow-y: auto;">
+                            {% for log in logs %}
+                            <div class="log-entry mb-2 p-2 border rounded {% if '✅' in log %}bg-success bg-opacity-10{% elif '❌' in log %}bg-danger bg-opacity-10{% elif 'CROSS' in log %}bg-primary bg-opacity-10{% else %}bg-light{% endif %}">
+                                <small>{{ log }}</small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{{ url_for('sign_document') }}" class="btn btn-primary">
+                        📝 Signer un autre document
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                        📊 Retour au tableau de bord
+                    </a>
+                    <a href="{{ url_for('verify_document') }}" class="btn btn-info">
+                        🔍 Vérifier une signature
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

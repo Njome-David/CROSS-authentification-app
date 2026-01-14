@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Administration - CROSS{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">⚙️ Panel d'Administration</h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Supervision du système CROSS Multi-Authorités
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">👥 Utilisateurs du Système</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nom</th>
+                                <th>Rôle</th>
+                                <th>Inscrit le</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td><code>{{ user.user_id }}</code></td>
+                                <td>{{ user.username }}</td>
+                                <td>
+                                    <span class="badge 
+                                        {% if user.role == 'GOUVERNEUR' %}bg-primary
+                                        {% elif user.role == 'DOCTEUR' %}bg-success
+                                        {% elif user.role == 'POLICE' %}bg-info
+                                        {% else %}bg-warning text-dark{% endif %}">
+                                        {{ user.role }}
+                                    </span>
+                                </td>
+                                <td>{{ user.created_at[:10] }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📊 Statistiques Globales</h5>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h3>{{ users|length }}</h3>
+                                <p class="mb-0">Utilisateurs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h3>{{ signatures|length }}</h3>
+                                <p class="mb-0">Signatures</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <h6>Répartition par rôle :</h6>
+                <ul class="list-group">
+                    {% set roles = {} %}
+                    {% for user in users %}
+                        {% set _ = roles.update({user.role: roles.get(user.role, 0) + 1}) %}
+                    {% endfor %}
+                    
+                    {% for role, count in roles.items() %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ role }}
+                        <span class="badge bg-primary rounded-pill">{{ count }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">📋 Registre des Signatures</h5>
+            </div>
+            <div class="card-body">
+                {% if signatures %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID Signature</th>
+                                <th>Document</th>
+                                <th>Signataire</th>
+                                <th>Date</th>
+                                <th>Hash</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for signature in signatures %}
+                            <tr>
+                                <td><code>{{ signature.signature_id }}</code></td>
+                                <td>{{ signature.document_name }}</td>
+                                <td>
+                                    {% for user in users %}
+                                        {% if user.user_id == signature.user_id %}
+                                            {{ user.role }} {{ user.username }}
+                                        {% endif %}
+                                    {% endfor %}
+                                </td>
+                                <td>{{ signature.timestamp[:16] }}</td>
+                                <td><code>{{ signature.document_hash[:16] }}...</code></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted text-center">Aucune signature enregistrée</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

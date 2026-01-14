@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block title %}Vérifier une Signature - CROSS{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        {% if not show_results %}
+        <!-- Formulaire de vérification -->
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">🔍 Vérifier l'Authenticité d'un Document</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="document" class="form-label">Document à vérifier</label>
+                        <input class="form-control" type="file" id="document" name="document" accept=".pdf" required>
+                        <div class="form-text">
+                            Sélectionnez le document PDF dont vous voulez vérifier la signature
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-info btn-lg w-100">
+                        🔎 Vérifier la Signature
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% else %}
+        <!-- Résultats de vérification -->
+        <div class="card">
+            <div class="card-header bg-{% if matches and matches|length > 0 %}info{% else %}warning{% endif %} text-white">
+                <h4 class="mb-0">📊 Résultats de Vérification</h4>
+            </div>
+            <div class="card-body">
+                {% if matches and matches|length > 0 %}
+                    <p class="text-success">
+                        <strong>✅ Document trouvé dans le registre des signatures</strong><br>
+                        <small>Document : {{ document_name }}</small>
+                    </p>
+                    
+                    {% for match in matches %}
+                    <div class="card mb-3 {% if match.is_valid %}border-success{% else %}border-danger{% endif %}">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <h6>Signataire : {{ match.signer.role }} {{ match.signer.username }}</h6>
+                                    <p class="mb-1"><small>ID Signature : {{ match.signature.signature_id }}</small></p>
+                                    <p class="mb-1"><small>Date : {{ match.signature.timestamp[:16] }}</small></p>
+                                    <p class="mb-0">
+                                        {% if match.is_valid %}
+                                        <span class="badge bg-success">SIGNATURE VALIDE</span>
+                                        {% else %}
+                                        <span class="badge bg-danger">SIGNATURE INVALIDE</span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                <div class="col-md-4 text-end">
+                                    <p class="text-{% if match.is_valid %}success{% else %}danger{% endif %}">
+                                        <strong>{{ match.message }}</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="alert alert-warning">
+                        <h6>❌ Aucune signature trouvée</h6>
+                        <p class="mb-0">
+                            Ce document n'a pas été signé dans le système CROSS, 
+                            ou il a été modifié après signature.
+                        </p>
+                    </div>
+                {% endif %}
+
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{{ url_for('verify_document') }}" class="btn btn-info">
+                        🔍 Vérifier un autre document
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                        📊 Retour au tableau de bord
+                    </a>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('sign_document') }}" class="btn btn-primary">
+                        📝 Signer un document
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if logs and show_results %}
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">📋 Journal de Vérification CROSS</h5>
+            </div>
+            <div class="card-body">
+                <div class="logs-container" style="max-height: 400px; overflow-y: auto;">
+                    {% for log in logs %}
+                    <div class="log-entry mb-2 p-2 border rounded {% if '✅' in log %}bg-success bg-opacity-10{% elif '❌' in log %}bg-danger bg-opacity-10{% elif 'CROSS' in log %}bg-primary bg-opacity-10{% else %}bg-light{% endif %}">
+                        <small>{{ log }}</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">👥 Autorités Habilitées</h5>
+            </div>
+            <div class="card-body">
+                <div id="authorities-list">
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Chargement des autorités...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">📈 Statistiques</h5>
+            </div>
+            <div class="card-body">
+                <div id="stats-content">
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Chargement...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">ℹ️ À Propos de la Vérification</h5>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">
+                    Le système CROSS vérifie :
+                </p>
+                <ul class="small text-muted">
+                    <li>L'intégrité du document (syndrome)</li>
+                    <li>L'identité du signataire</li>
+                    <li>L'engagement cryptographique</li>
+                    <li>La preuve CROSS</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+// Fonction pour obtenir l'icône du rôle
+function getRoleIcon(role) {
+    const icons = {
+        'GOUVERNEUR': '👑',
+        'DOCTEUR': '⚕️',
+        'POLICE': '👮',
+        'ADMINISTRATEUR': '⚙️'
+    };
+    return icons[role] || '👤';
+}
+
+// Charger la liste des autorités
+async function loadAuthorities() {
+    try {
+        const response = await fetch('/public-keys');
+        const users = await response.json();
+        
+        const authoritiesList = document.getElementById('authorities-list');
+        authoritiesList.innerHTML = '';
+        
+        if (users.length === 0) {
+            authoritiesList.innerHTML = '<p class="text-muted">Aucune autorité enregistrée</p>';
+            return;
+        }
+        
+        users.forEach(user => {
+            const roleIcon = getRoleIcon(user.role);
+            const userElement = document.createElement('div');
+            userElement.className = 'd-flex justify-content-between align-items-center mb-2 p-2 border rounded';
+            userElement.innerHTML = `
+                <div>
+                    <strong>${roleIcon} ${user.role}</strong><br>
+                    <small class="text-muted">${user.username}</small>
+                </div>
+                <span class="badge bg-light text-dark">${user.user_id}</span>
+            `;
+            authoritiesList.appendChild(userElement);
+        });
+        
+    } catch (error) {
+        console.error('Erreur lors du chargement des autorités:', error);
+        document.getElementById('authorities-list').innerHTML = 
+            '<p class="text-danger">Erreur de chargement</p>';
+    }
+}
+
+// Charger les statistiques
+async function loadStats() {
+    try {
+        const response = await fetch('/public-keys');
+        const users = await response.json();
+        
+        const statsContent = document.getElementById('stats-content');
+        const totalUsers = users.length;
+        
+        // Compter les rôles
+        const roleCount = {};
+        users.forEach(user => {
+            roleCount[user.role] = (roleCount[user.role] || 0) + 1;
+        });
+        
+        let statsHTML = `
+            <div class="text-center mb-3">
+                <h4>${totalUsers}</h4>
+                <small>Autorités enregistrées</small>
+            </div>
+        `;
+        
+        for (const [role, count] of Object.entries(roleCount)) {
+            const percentage = ((count / totalUsers) * 100).toFixed(1);
+            statsHTML += `
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span>${getRoleIcon(role)} ${role}</span>
+                    <span>
+                        <strong>${count}</strong>
+                        <small class="text-muted"> (${percentage}%)</small>
+                    </span>
+                </div>
+            `;
+        }
+        
+        statsContent.innerHTML = statsHTML;
+        
+    } catch (error) {
+        console.error('Erreur lors du chargement des statistiques:', error);
+        document.getElementById('stats-content').innerHTML = 
+            '<p class="text-danger">Erreur de chargement</p>';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    loadAuthorities();
+    loadStats();
+});
+</script>
+{% endblock %}

@@ -1,0 +1,90 @@
+{
+  "gov001": {
+    "user_id": "gov001",
+    "username": "Gouverneur",
+    "role": "GOUVERNEUR",
+    "password_hash": "3dc2499b7ec0943c85c3655cf65d3abfba5400ad736f52959f251c97dc859471",
+    "public_key": {
+      "user_id": "gov001",
+      "public_hash": "d1722461d747e70bea0f9a9f29e5ee5d76e8b03e951f14c034a83079f3b8886c",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.009219"
+    },
+    "private_key": {
+      "user_id": "gov001",
+      "private_seed": "78e30af69acb080515e95e70caeb29eafa83c63fb56e1f9940d7cf9db6f1a994",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.009219"
+    },
+    "private_key_encrypted": null,
+    "created_at": "2026-01-12T07:19:54.009078"
+  },
+  "doc001": {
+    "user_id": "doc001",
+    "username": "Docteur Principal",
+    "role": "DOCTEUR",
+    "password_hash": "c3362e4da49c24d379b72152ae6c99f1fa035f52829dceed715a7bf8bb464b98",
+    "public_key": {
+      "user_id": "doc001",
+      "public_hash": "b6c7715b44a5aa8c6fc47646a2de2472e969d387ae9ef456b0c904beef79dc18",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.010212"
+    },
+    "private_key": {
+      "user_id": "doc001",
+      "private_seed": "5e6a72cdfef2212e860d65313c1c4da61c4ae645af1e8b2db7d12e5576d36553",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.010212"
+    },
+    "private_key_encrypted": null,
+    "created_at": "2026-01-12T07:19:54.010121"
+  },
+  "pol001": {
+    "user_id": "pol001",
+    "username": "Chef de Police",
+    "role": "POLICE",
+    "password_hash": "bf7886799222fe3518017ab6d1518d9908d5e5790081fc9f6b0f6215ed181e53",
+    "public_key": {
+      "user_id": "pol001",
+      "public_hash": "3420ccd96f1f4962b912a6ad8577cd299458daec53202d93b63d2ff89cbe65f7",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.011326"
+    },
+    "private_key": {
+      "user_id": "pol001",
+      "private_seed": "a24d57ed787f45760b543e9eb5fff8e5c63337be891adc573ad9f9862b047d98",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.011326"
+    },
+    "private_key_encrypted": null,
+    "created_at": "2026-01-12T07:19:54.011249"
+  },
+  "admin001": {
+    "user_id": "admin001",
+    "username": "Administrateur",
+    "role": "ADMINISTRATEUR",
+    "password_hash": "240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9",
+    "public_key": {
+      "user_id": "admin001",
+      "public_hash": "e0d662913818d1d61d2147c2459acade1acc4f8c09715079e2869d07336bdd9f",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.012460"
+    },
+    "private_key": {
+      "user_id": "admin001",
+      "private_seed": "2d877f1f4198bdb9854f8bded0670323eaacbc93ce3da6b8e6d76c8dd80de7b0",
+      "security_level": 256,
+      "algorithm": "CROSS-MULTI-AUTH-v1",
+      "created": "2026-01-12T07:19:54.012460"
+    },
+    "private_key_encrypted": null,
+    "created_at": "2026-01-12T07:19:54.012390"
+  }
+}

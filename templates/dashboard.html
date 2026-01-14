@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Tableau de Bord - {{ user.username }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">👤 Profil</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>ID:</strong> {{ user.user_id }}</p>
+                <p><strong>Nom:</strong> {{ user.username }}</p>
+                <p><strong>Rôle:</strong> {{ user.role }}</p>
+                <p><strong>Inscrit le:</strong> {{ user.created_at[:10] }}</p>
+            </div>
+        </div>
+
+        <!-- Déplacé ici pour mieux organiser -->
+        <div class="card mt-4">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">🔑 Gestion des Clés</h5>
+            </div>
+            <div class="card-body">
+                <a href="{{ url_for('my_keys') }}" class="btn btn-warning w-100 mb-2">
+                    🔑 Mes Clés
+                </a>
+                <small class="text-muted">Consulter vos clés cryptographiques</small>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">🚀 Actions Rapides</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('sign_document') }}" class="btn btn-primary w-100">
+                            📝 Signer un Document
+                        </a>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ url_for('verify_document') }}" class="btn btn-info w-100">
+                            🔍 Vérifier une Signature
+                        </a>
+                    </div>
+                </div>
+                
+                {% if user.role == 'ADMINISTRATEUR' %}
+                <div class="row">
+                    <div class="col-12">
+                        <a href="{{ url_for('admin') }}" class="btn btn-warning w-100">
+                            ⚙️ Administration
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- NOUVEAU : Section Clés Publiques -->
+        <div class="card mt-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0">🌐 Clés Publiques du Système</h5>
+            </div>
+            <div class="card-body">
+                <div id="public-keys-list">
+                    <div class="text-center">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Chargement des clés publiques...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">📋 Mes Signatures Récentes</h5>
+            </div>
+            <div class="card-body">
+                {% if signatures %}
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Document</th>
+                                <th>Date</th>
+                                <th>Hash</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for sig in signatures[:5] %}
+                            <tr>
+                                <td>{{ sig.document_name }}</td>
+                                <td>{{ sig.timestamp[:16] }}</td>
+                                <td><code>{{ sig.document_hash[:16] }}...</code></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <p class="text-muted">Aucune signature pour le moment.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Fonction pour obtenir l'icône du rôle
+function getRoleIcon(role) {
+    const icons = {
+        'GOUVERNEUR': '👑',
+        'DOCTEUR': '⚕️',
+        'POLICE': '👮',
+        'ADMINISTRATEUR': '⚙️'
+    };
+    return icons[role] || '👤';
+}
+
+// Charger les clés publiques
+async function loadPublicKeys() {
+    try {
+        const response = await fetch('/public-keys');
+        const keys = await response.json();
+        
+        const keysList = document.getElementById('public-keys-list');
+        
+        if (keys.length === 0) {
+            keysList.innerHTML = '<p class="text-muted">Aucune clé publique disponible</p>';
+            return;
+        }
+        
+        let html = `
+            <p class="text-muted mb-3">
+                <small>${keys.length} autorités enregistrées dans le système</small>
+            </p>
+            <div class="row">
+        `;
+        
+        keys.forEach(key => {
+            const roleIcon = getRoleIcon(key.role);
+            html += `
+                <div class="col-md-6 mb-3">
+                    <div class="card h-100 border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="card-title">${roleIcon} ${key.role}</h6>
+                            <p class="card-text mb-1">
+                                <strong>${key.username}</strong>
+                                <br>
+                                <small class="text-muted">ID: ${key.user_id}</small>
+                            </p>
+                            <p class="card-text mb-0">
+                                <small class="text-muted">
+                                    Clé publique: ${key.public_key.public_hash.substring(0, 20)}...
+                                </small>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        
+        html += '</div>';
+        keysList.innerHTML = html;
+        
+    } catch (error) {
+        console.error('Erreur:', error);
+        document.getElementById('public-keys-list').innerHTML = 
+            '<div class="alert alert-danger">Erreur de chargement des clés publiques</div>';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', loadPublicKeys);
+</script>
+{% endblock %}

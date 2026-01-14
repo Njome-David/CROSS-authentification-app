@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}Connexion - CROSS Multi-Authorités{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">🔐 Connexion au Système CROSS</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Nom d'utilisateur</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Mot de passe</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+                </form>
+                
+                <hr>
+                
+                <h6>Comptes de démonstration :</h6>
+                <div class="row">
+                    <div class="col-md-6">
+                        <strong>Gouverneur</strong><br>
+                        User: Gouverneur<br>
+                        Pass: gov123
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Docteur</strong><br>
+                        User: Docteur Principal<br>
+                        Pass: doc123
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <strong>Police</strong><br>
+                        User: Chef de Police<br>
+                        Pass: pol123
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Admin</strong><br>
+                        User: Administrateur<br>
+                        Pass: admin123
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card mt-4">
+            <div class="card-body text-center">
+                <h5>Nouveau sur le système ?</h5>
+                <a href="{{ url_for('add_user') }}" class="btn btn-success mb-3">
+                    👥 Créer un Nouvel Utilisateur
+                </a>
+                
+                <hr>
+                
+                <h6>🌐 Autorités du Système</h6>
+                <div id="public-keys-preview" class="mt-3">
+                    <div class="text-center">
+                        <div class="spinner-border spinner-border-sm text-primary" role="status">
+                            <span class="visually-hidden">Chargement...</span>
+                        </div>
+                        <small class="text-muted">Chargement des autorités...</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+        // Charger un aperçu des clés publiques sur la page de login
+        async function loadPublicKeysPreview() {
+            try {
+                const response = await fetch('/public-keys');
+                const keys = await response.json();
+                
+                const preview = document.getElementById('public-keys-preview');
+                
+                if (keys.length === 0) {
+                    preview.innerHTML = '<p class="text-muted">Aucune autorité enregistrée</p>';
+                    return;
+                }
+                
+                let html = `
+                    <p class="text-muted mb-2">
+                        <small>${keys.length} autorités enregistrées</small>
+                    </p>
+                    <div class="row g-2">
+                `;
+                
+                keys.slice(0, 4).forEach(key => {
+                    const roleIcon = getRoleIcon(key.role);
+                    html += `
+                        <div class="col-6">
+                            <div class="border rounded p-2 bg-light">
+                                <small>
+                                    ${roleIcon} <strong>${key.role}</strong><br>
+                                    <span class="text-muted">${key.username}</span>
+                                </small>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                
+                if (keys.length > 4) {
+                    html += `<small class="text-muted mt-2 d-block">... et ${keys.length - 4} autres</small>`;
+                }
+                
+                preview.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Erreur:', error);
+                preview.innerHTML = '<small class="text-muted">Impossible de charger les autorités</small>';
+            }
+        }
+
+        function getRoleIcon(role) {
+            const icons = {
+                'GOUVERNEUR': '👑',
+                'DOCTEUR': '⚕️',
+                'POLICE': '👮',
+                'ADMINISTRATEUR': '⚙️'
+            };
+            return icons[role] || '👤';
+        }
+
+        document.addEventListener('DOMContentLoaded', loadPublicKeysPreview);
+        </script>
+        <div class="card mt-4">
+            <div class="card-body text-center">
+                <h5>🏛️ Système de Signature CROSS Multi-Authorités</h5>
+                <p class="text-muted">
+                    Authentification cryptographique pour documents officiels
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

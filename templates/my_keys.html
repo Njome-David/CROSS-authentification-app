@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Mes Clés - CROSS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">🔑 Mes Clés Cryptographiques</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-danger">
+                    <h5>⚠️ ATTENTION : SÉCURITÉ DES CLÉS</h5>
+                    <p class="mb-0">
+                        Votre clé privée est un secret cryptographique. <strong>Ne la partagez jamais</strong> 
+                        et ne la stockez pas en clair. Sa compromission permettrait à quelqu'un de signer 
+                        des documents en votre nom.
+                    </p>
+                </div>
+                
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Confirmer votre mot de passe pour afficher les clés</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-warning">
+                        🔓 Afficher Mes Clés
+                    </button>
+                </form>
+                
+                {% if private_key_info %}
+                <hr>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card border-success">
+                            <div class="card-header bg-success text-white">
+                                <h5 class="mb-0">🔒 Clé Publique</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted">Partageable avec tout le monde</p>
+                                <pre class="bg-light p-3 rounded"><code>{{ public_key_info | tojson(indent=2) }}</code></pre>
+                                <small class="text-muted">
+                                    Utilisée pour vérifier vos signatures. Peut être distribuée librement.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="card border-danger">
+                            <div class="card-header bg-danger text-white">
+                                <h5 class="mb-0">🔑 Clé Privée</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted">SECRET - Ne jamais partager</p>
+                                <pre class="bg-light p-3 rounded"><code>{{ private_key_info | tojson(indent=2) }}</code></pre>
+                                <small class="text-danger">
+                                    <strong>CONFIDENTIEL :</strong> Cette clé doit rester secrète. 
+                                    Elle permet de signer des documents en votre nom.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="alert alert-info mt-4">
+                    <h6>📝 Informations Techniques</h6>
+                    <ul class="mb-0">
+                        <li><strong>Algorithme :</strong> {{ private_key_info.algorithm }}</li>
+                        <li><strong>Niveau de sécurité :</strong> {{ private_key_info.security_level }} bits</li>
+                        <li><strong>Générée le :</strong> {{ private_key_info.created[:19] }}</li>
+                        <li><strong>Seed cryptographique :</strong> {{ private_key_info.private_seed[:16] }}...</li>
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

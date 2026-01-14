@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Signature Réussie - CROSS{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card border-success">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">🎉 Signature Réussie!</h4>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-success">
+                    <h5>✅ Document signé avec succès</h5>
+                    <p class="mb-1"><strong>Document :</strong> {{ document_name }}</p>
+                    <p class="mb-1"><strong>ID Signature :</strong> {{ signature_id }}</p>
+                    <p class="mb-0"><strong>Signataire :</strong> {{ user.role }} {{ user.username }}</p>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">📋 Journal du Processus CROSS</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="logs-container" style="max-height: 400px; overflow-y: auto;">
+                            {% for log in logs %}
+                            <div class="log-entry mb-2 p-2 border rounded {% if '✅' in log %}bg-success bg-opacity-10{% elif '❌' in log %}bg-danger bg-opacity-10{% elif 'CROSS' in log %}bg-primary bg-opacity-10{% else %}bg-light{% endif %}">
+                                <small>{{ log }}</small>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 mt-4">
+                    <a href="{{ url_for('sign_document') }}" class="btn btn-primary">
+                        📝 Signer un autre document
+                    </a>
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+                        📊 Retour au tableau de bord
+                    </a>
+                    <a href="{{ url_for('verify_document') }}" class="btn btn-info">
+                        🔍 Vérifier une signature
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
