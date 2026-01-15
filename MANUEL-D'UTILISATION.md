@@ -1,5 +1,5 @@
-🏛️ Manuel d'Utilisation - Système CROSS Multi-Authorités
-📋 Table des Matières
+# 🏛️ Manuel d'Utilisation - Système CROSS Multi-Authorités
+## 📋 Table des Matières
 
     Introduction
 
@@ -13,10 +13,10 @@
 
     Dépannage
 
-🎯 Introduction
+## 🎯 Introduction
 
 Le Système CROSS Multi-Authorités est une application web pédagogique qui simule un environnement de signature cryptographique multi-utilisateurs basé sur le schéma CROSS (Code-Based Signature Scheme).
-Objectifs Pédagogiques
+### Objectifs Pédagogiques
 
     Comprendre le fonctionnement des signatures cryptographiques multi-autorités
 
@@ -26,20 +26,21 @@ Objectifs Pédagogiques
 
     Simuler un environnement professionnel de signature électronique
 
-⚙️ Installation
+## ⚙️ Installation
 Prérequis
-
+```
     Python 3.8 ou supérieur
 
     Pip (gestionnaire de paquets Python)
 
     Navigateur web moderne
-
-Installation pas à pas
+```
+## Installation pas à pas
 
     Téléchargement et extraction
 
-# Créer un répertoire pour l'application
+### Créer un répertoire pour l'application
+```bash
 mkdir cross-multi-auth
 cd cross-multi-auth
 
@@ -49,13 +50,13 @@ python -m venv cross_env
 source cross_env/bin/activate  # Linux/Mac
 # OU
 cross_env\Scripts\activate    # Windows
-
-Installation des dépendances
-
+```
+### Installation des dépendances
+```bash
 pip install Flask==3.0.0 Flask-Login==0.6.3 Werkzeug==3.0.1 PyPDF2==3.0.1
-
-Structure des fichiers
-
+```
+### Structure des fichiers
+```
 cross-multi-auth/
 ├── app.py
 ├── models.py
@@ -72,8 +73,8 @@ cross-multi-auth/
 │   ├── style.css
 │   └── script.js
 └── data/ (créé automatiquement)
-
-Lancement de l'application
+```
+### Lancement de l'application
 
 python app.py
 
@@ -83,7 +84,7 @@ python app.py
 
         Aller à l'adresse : http://localhost:5000
 
-👥 Utilisateurs par Défaut
+## 👥 Utilisateurs par Défaut
 
 L'application crée automatiquement 4 utilisateurs de démonstration :
 Rôle	Identifiant	Mot de passe	Description
@@ -91,7 +92,8 @@ Rôle	Identifiant	Mot de passe	Description
 ⚕️ Docteur Principal	Docteur Principal	doc123	Autorité médicale
 👮 Chef de Police	Chef de Police	pol123	Autorité policière
 ⚙️ Administrateur	Administrateur	admin123	Accès complet au système
-🚀 Guide d'Utilisation
+
+## 🚀 Guide d'Utilisation
 1. Connexion au Système
 
     Accéder à la page de connexion
@@ -188,7 +190,7 @@ Accès réservé à l'Administrateur
 
         Audit des signatures
 
-🔧 Fonctionnalités Avancées
+## 🔧 Fonctionnalités Avancées
 Architecture Multi-Autorités
 
     Rôles distincts : Chaque autorité a sa propre identité cryptographique
@@ -215,7 +217,7 @@ Sécurité et Intégrité
 
     Non-répudiation : Impossibilité de nier une signature
 
-🛠️ Dépannage
+## 🛠️ Dépannage
 Problèmes Courants
 
     Erreur de connexion
@@ -238,7 +240,7 @@ Solution : Vérifier le mot de passe - Redémarrer l'application
 Solution : Changer le port dans app.py - ligne : app.run(port=5001)
 
 
-Journalisation et Debug
+### Journalisation et Debug
 
     Les logs s'affichent dans la console
 
@@ -246,7 +248,7 @@ Journalisation et Debug
 
     Fichiers de données dans data/
 
-🔒 Aspects Sécuritaires Pédagogiques
+### 🔒 Aspects Sécuritaires Pédagogiques
 
 Ce qui est simulé
 
