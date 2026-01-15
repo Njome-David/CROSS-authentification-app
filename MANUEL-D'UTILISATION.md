@@ -38,14 +38,12 @@ Prérequis
 Installation pas à pas
 
     Téléchargement et extraction
-    bash
 
 # Créer un répertoire pour l'application
 mkdir cross-multi-auth
 cd cross-multi-auth
 
 Création de l'environnement virtuel (recommandé)
-bash
 
 python -m venv cross_env
 source cross_env/bin/activate  # Linux/Mac
@@ -53,12 +51,10 @@ source cross_env/bin/activate  # Linux/Mac
 cross_env\Scripts\activate    # Windows
 
 Installation des dépendances
-bash
 
 pip install Flask==3.0.0 Flask-Login==0.6.3 Werkzeug==3.0.1 PyPDF2==3.0.1
 
 Structure des fichiers
-text
 
 cross-multi-auth/
 ├── app.py
@@ -78,7 +74,6 @@ cross-multi-auth/
 └── data/ (créé automatiquement)
 
 Lancement de l'application
-bash
 
 python app.py
 
@@ -252,6 +247,7 @@ Journalisation et Debug
     Fichiers de données dans data/
 
 🔒 Aspects Sécuritaires Pédagogiques
+
 Ce qui est simulé
 
     Schéma CROSS simplifié
@@ -290,3 +286,4 @@ pip install Flask==3.0.0 Flask-Login==0.6.3 Werkzeug==3.0.1 PyPDF2==3.0.1
 python app.py
 
 # 5. Accéder à http://localhost:5000
+```
