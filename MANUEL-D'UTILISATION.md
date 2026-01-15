@@ -224,24 +224,24 @@ Sécurité et Intégrité
 Problèmes Courants
 
     Erreur de connexion
-    text
 
 Solution : Vérifier identifiant/mot de passe - Utiliser les comptes de démonstration
 
-Document non accepté
-text
+
+    Document non accepté
 
 Solution : S'assurer que le fichier est en PDF et < 10MB
 
-Erreur de signature
-text
+
+    Erreur de signature
 
 Solution : Vérifier le mot de passe - Redémarrer l'application
 
-Port déjà utilisé
-text
+
+    Port déjà utilisé
 
 Solution : Changer le port dans app.py - ligne : app.run(port=5001)
+
 
 Journalisation et Debug
 
@@ -268,21 +268,6 @@ Limitations (version pédagogique)
 
     Stockage local des données
 
-📞 Support
-
-Pour toute question ou problème :
-
-    Consulter ce manuel
-
-    Vérifier les logs de la console
-
-    Tester avec les comptes de démonstration
-
-🚀 Bonne utilisation du Système CROSS Multi-Authorités !
-
-*Version 1.0 - Janvier 2024 - Application Pédagogique*
-text
-
 
 ## 🚀 Instructions Finales de Lancement
 
@@ -297,13 +282,11 @@ cd cross-multi-auth
 # - style.css et script.js dans static/
 
 # 3. Installation et lancement
-python -m venv cross_env
-source cross_env/bin/activate
+python -m venv .venv
+source .venv/bin/activate
 pip install Flask==3.0.0 Flask-Login==0.6.3 Werkzeug==3.0.1 PyPDF2==3.0.1
 
 # 4. Lancer l'application
 python app.py
 
 # 5. Accéder à http://localhost:5000
-
-L'application est maintenant complètement opérationnelle avec interface web professionnelle, gestion multi-utilisateurs, et manuel d'utilisation complet !
